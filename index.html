@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Hassan | Electrical Engineering & AI Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#121417',
+            charcoal: '#181a1b',
+            slatecard: '#1f2328',
+            cyanvolt: '#06b6d4',
+            ambervolt: '#f59e0b',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- Toast Notification for Copy-to-Clipboard & Interactive Feedback -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-charcoal text-white border border-cyan-500/40 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+      <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-slate-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-amber-500 flex items-center justify-center text-charcoal font-black text-base shadow-md group-hover:scale-105 transition-transform">
+            MH
+          </div>
+          <span class="font-bold tracking-tight text-lg">Muhammad <span class="text-cyan-400">Hassan</span></span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">About</a>
+          <a href="#projects" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">Projects</a>
+          <a href="#skills" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">Skills Deep-Dive</a>
+          <a href="#learning" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">Currently Learning</a>
+          <a href="#education" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">Education</a>
+          <a href="#contact" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-cyan-500 text-charcoal hover:bg-cyan-400 transition-colors shadow">Connect</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">About</a>
+      <a href="#projects" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Projects</a>
+      <a href="#skills" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Skills Deep-Dive</a>
+      <a href="#learning" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Currently Learning</a>
+      <a href="#education" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Education</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-cyan-400 hover:bg-slate-800">Connect</a>
+    </div>
+  </nav>
+
+  <!-- HERO / HEADER SECTION -->
+  <header id="top" class="relative bg-charcoal text-white overflow-hidden border-b border-slate-800">
+    <!-- Subtle Circuit Grid Background Pattern -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#06b6d4 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-mono text-cyan-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>B.Sc. Electrical Engineering (1st Semester) @ UET Lahore</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+            Muhammad <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-400">Hassan</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-slate-200 leading-relaxed">
+            First-Semester Electrical Engineering Student <span class="text-cyan-400 mx-1">|</span> AI Builder &amp; Web Developer <span class="text-amber-400 mx-1">|</span> Digital Content Creator
+          </p>
+
+          <p class="text-slate-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Bridging foundational electrical engineering principles with AI-accelerated web development, interactive circuit simulation tools, and creative short-form historical storytelling from Lahore, Pakistan.
+          </p>
+
+          <!-- Interactive Contact Action Pills -->
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <!-- Phone -->
+            <div class="inline-flex items-center bg-slate-800/90 border border-slate-700 rounded-xl overflow-hidden hover:border-cyan-500/60 transition-colors">
+              <a href="tel:+923192224198" class="px-4 py-2.5 text-sm font-medium text-slate-200 hover:text-cyan-400 flex items-center gap-2">
+                <i class="fa-solid fa-phone text-cyan-400"></i>
+                <span>+92 319 2224198</span>
+              </a>
+              <button onclick="copyText('+92 319 2224198', 'Phone number copied!')" title="Copy Phone Number" class="px-3 py-2.5 bg-slate-900/70 text-slate-400 hover:text-white border-l border-slate-700 transition-colors">
+                <i class="fa-regular fa-copy text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Email -->
+            <div class="inline-flex items-center bg-slate-800/90 border border-slate-700 rounded-xl overflow-hidden hover:border-cyan-500/60 transition-colors">
+              <a href="mailto:firewolf09317@gmail.com" class="px-4 py-2.5 text-sm font-medium text-slate-200 hover:text-cyan-400 flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane text-cyan-400"></i>
+                <span>firewolf09317@gmail.com</span>
+              </a>
+              <button onclick="copyText('firewolf09317@gmail.com', 'Email address copied!')" title="Copy Email Address" class="px-3 py-2.5 bg-slate-900/70 text-slate-400 hover:text-white border-l border-slate-700 transition-colors">
+                <i class="fa-regular fa-copy text-xs"></i>
+              </button>
+            </div>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/muhammad-hassan-840763433" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-charcoal font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all">
+              <i class="fa-brands fa-linkedin text-base"></i>
+              <span>LinkedIn Profile</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-2 text-sm text-slate-400 pt-1">
+            <i class="fa-solid fa-location-dot text-amber-400"></i>
+            <span>Based in <strong class="text-slate-200 font-medium">Lahore, Pakistan</strong></span>
+          </div>
+        </div>
+
+        <!-- Right Circular Avatar & Profile Card -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="w-full max-w-xs bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 text-center shadow-2xl relative">
+            <!-- Decorative Top Corner Circuit Dots -->
+            <div class="flex justify-between items-center mb-4 text-xs font-mono text-slate-500">
+              <span>SYS.ID // UET-EE</span>
+              <span class="text-emerald-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> ACTIVE
+              </span>
+            </div>
+
+            <!-- Circular Monogram / Portrait Avatar -->
+            <div class="relative w-40 h-40 mx-auto mb-5">
+              <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500 via-sky-400 to-amber-400 animate-spin" style="animation-duration: 14s;"></div>
+              <div class="absolute inset-1 rounded-full bg-charcoal flex flex-col items-center justify-center border-2 border-slate-800">
+                <span class="text-4xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-br from-white via-cyan-200 to-cyan-400">MH</span>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mt-1">EE &bull; AI &bull; WEB</span>
+              </div>
+            </div>
+
+            <h2 class="text-lg font-bold text-white">Muhammad Hassan</h2>
+            <p class="text-xs text-slate-400 mt-1">UET Lahore &bull; Batch 2026</p>
+
+            <!-- Quick Stat Badges -->
+            <div class="grid grid-cols-3 gap-2 mt-5 pt-5 border-t border-slate-800 text-center">
+              <div class="bg-slate-800/60 rounded-xl p-2">
+                <div class="text-base font-extrabold text-cyan-400">Live</div>
+                <div class="text-[11px] text-slate-400">Web App</div>
+              </div>
+              <div class="bg-slate-800/60 rounded-xl p-2">
+                <div class="text-base font-extrabold text-amber-400">AI</div>
+                <div class="text-[11px] text-slate-400">Workflow</div>
+              </div>
+              <div class="bg-slate-800/60 rounded-xl p-2">
+                <div class="text-base font-extrabold text-emerald-400">Peer</div>
+                <div class="text-[11px] text-slate-400">Mentor</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-24">
+
+    <!-- 1. ELABORATED ABOUT / PROFESSIONAL SUMMARY SECTION -->
+    <section id="about" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600">01 // Profile Overview</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1">About &amp; Professional Summary</h2>
+        </div>
+        <p class="text-sm text-slate-500 mt-2 md:mt-0">Engineering Mindset &times; Modern AI Execution</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Narrative Card -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/90 space-y-4 leading-relaxed text-slate-700">
+          <p class="text-base sm:text-lg font-medium text-slate-900">
+            I am a driven first-semester <span class="text-cyan-700 font-semibold">Electrical Engineering student at the University of Engineering and Technology (UET) Lahore</span>, passionate about connecting foundational circuit theory with modern AI-assisted software development and digital creation.
+          </p>
+          <p>
+            Rather than waiting until later semesters to build real-world engineering tools, I actively leverage artificial intelligence, prompt engineering, and core web technologies (<strong class="text-slate-900">HTML, CSS, and JavaScript</strong>) to turn classroom concepts into interactive applications—such as my live web-based DC circuit simulator.
+          </p>
+          <p>
+            Beyond engineering and coding, I enjoy visual communication and educational storytelling. From producing custom AI-illustrated historical YouTube Shorts to mentoring fellow students through the <strong class="text-slate-900">LGS JT Boys' Peer Tutoring Program</strong>, I thrive on breaking down complex ideas into clear, engaging experiences. I am hardworking, adaptable, and committed to continuously expanding my technical toolkit in Python and AI-powered app development.
+          </p>
+        </div>
+
+        <!-- 4 Core Pillar Highlights -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start gap-4 hover:border-cyan-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">Electrical Engineering Foundation</h3>
+              <p class="text-sm text-slate-600 mt-1">Applying 1st-semester circuit analysis principles at UET Lahore directly into interactive browser-based simulation software.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start gap-4 hover:border-amber-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">AI-Accelerated Builder</h3>
+              <p class="text-sm text-slate-600 mt-1">Combining structured prompt engineering with web development to rapidly prototype, debug, and deploy functional tools.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-start gap-4 hover:border-emerald-500/50 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-lg">
+              <i class="fa-solid fa-people-arrows"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">Peer Educator &amp; Creator</h3>
+              <p class="text-sm text-slate-600 mt-1">Proven communicator experienced in one-on-one academic peer tutoring and script-to-screen digital video production.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600">02 // Practical Builds &amp; Creations</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1">Featured Projects</h2>
+        </div>
+        <p class="text-sm text-slate-500 mt-2 md:mt-0">Click "Explore Architecture &amp; Breakdown" on any project for deep details</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- Project 1: Current DC Circuit Studio -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition-shadow">
+          <div>
+            <!-- Top Visual Banner -->
+            <div class="bg-charcoal text-white p-6 relative overflow-hidden border-b border-slate-800">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  Web App &bull; Engineering Simulator
+                </span>
+                <span class="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Live on GitHub Pages
+                </span>
+              </div>
+              <h3 class="text-2xl font-extrabold tracking-tight">Current DC Circuit Studio</h3>
+              <p class="text-sm text-slate-300 mt-1">Interactive Web-Based DC Circuit Simulator &amp; Learning Tool</p>
+            </div>
+
+            <!-- Project Body -->
+            <div class="p-6 space-y-4">
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                Built as a flagship <strong class="text-slate-900">first-semester Electrical Engineering project</strong>, Current DC Circuit Studio is an interactive, browser-based DC circuit simulator designed to help engineering students visualize, assemble, and analyze direct-current electrical networks without heavy desktop software.
+              </p>
+
+              <!-- Tech Stack Tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-medium">HTML5</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-medium">CSS3</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-medium">JavaScript (ES6+)</span>
+                <span class="px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 text-xs font-mono font-medium">AI-Assisted Dev</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-medium">GitHub Pages</span>
+              </div>
+
+              <!-- Expandable Breakdown Panel -->
+              <div id="proj-1-details" class="hidden pt-3 border-t border-slate-100 space-y-3 text-sm text-slate-600">
+                <div class="bg-slate-50 rounded-xl p-4 space-y-2 border border-slate-200/70">
+                  <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-microchip text-cyan-600"></i> Key Highlights &amp; Engineering Value
+                  </h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Interactive Circuit Visualization:</strong> Enables students to experiment with DC components and observe circuit behavior directly in the browser.</li>
+                    <li><strong>AI-Accelerated Workflow:</strong> Developed using structured AI pair-programming to translate electrical equations into responsive DOM and canvas interactions.</li>
+                    <li><strong>Zero-Install Accessibility:</strong> Hosted publicly on GitHub Pages so classmates can test circuits immediately on both desktop and mobile browsers.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="toggleDetails('proj-1-details', this)" class="text-sm font-semibold text-slate-700 hover:text-cyan-700 flex items-center gap-1.5 py-1.5">
+              <span>Explore Architecture &amp; Breakdown</span>
+              <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+            </button>
+
+            <a href="https://codename-147.github.io/EC-project-semester-1/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal hover:bg-cyan-600 text-white text-sm font-semibold transition-colors shadow-sm">
+              <span>Launch Live Web</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: YouTube Shorts History Content -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-lg transition-shadow">
+          <div>
+            <!-- Top Visual Banner -->
+            <div class="bg-charcoal text-white p-6 relative overflow-hidden border-b border-slate-800">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  Digital Content Creation &bull; Storytelling
+                </span>
+                <span class="text-xs font-mono text-rose-400 flex items-center gap-1.5">
+                  <i class="fa-brands fa-youtube"></i> YouTube Shorts
+                </span>
+              </div>
+              <h3 class="text-2xl font-extrabold tracking-tight">YouTube Shorts History Content</h3>
+              <p class="text-sm text-slate-300 mt-1">End-to-End Scriptwriting, Custom AI Character Design &amp; Video Production</p>
+            </div>
+
+            <!-- Project Body -->
+            <div class="p-6 space-y-4">
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                An end-to-end digital media production initiative focused on transforming fascinating historical events into crisp, high-retention <strong class="text-slate-900">short-form vertical videos</strong>. Every episode blends tight narrative pacing with bespoke visual assets generated via AI tools.
+              </p>
+
+              <!-- Tech / Creative Stack Tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-medium">Scriptwriting</span>
+                <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-mono font-medium">Custom AI Characters</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-medium">Canva Design</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-medium">Vertical Video Editing</span>
+              </div>
+
+              <!-- Expandable Breakdown Panel -->
+              <div id="proj-2-details" class="hidden pt-3 border-t border-slate-100 space-y-3 text-sm text-slate-600">
+                <div class="bg-slate-50 rounded-xl p-4 space-y-2 border border-slate-200/70">
+                  <h4 class="font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-film text-amber-600"></i> End-to-End Creative Pipeline
+                  </h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Historical Research &amp; Hook-Driven Scripts:</strong> Distilling complex historical narratives into punchy, under-60-second scripts engineered for strong viewer retention.</li>
+                    <li><strong>Bespoke AI Visual Generation:</strong> Designing expressive custom stick-figure characters and era-appropriate backgrounds using targeted AI image prompts.</li>
+                    <li><strong>Cohesive Visual Assembly:</strong> Synchronizing narration, visual transitions, and typography for mobile-first vertical consumption.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="px-6 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="toggleDetails('proj-2-details', this)" class="text-sm font-semibold text-slate-700 hover:text-amber-700 flex items-center gap-1.5 py-1.5">
+              <span>Explore Creative Pipeline</span>
+              <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+            </button>
+
+            <span class="text-xs font-mono text-slate-500 bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+              Script &rarr; AI Art &rarr; Edit
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. DEEP-DIVE SKILLS SECTION (HEAVILY ELABORATED & INTERACTIVE) -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600">03 // Comprehensive Capabilities</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1">Deep-Dive Skills Matrix</h2>
+        </div>
+        <p class="text-sm text-slate-500 mt-2 md:mt-0">Filter by domain or click any skill card to inspect practical applications</p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Skill Categories">
+        <button onclick="filterSkills('all', this)" class="skill-tab active px-4 py-2.5 rounded-xl text-sm font-semibold bg-charcoal text-white shadow-sm transition-all">
+          All Capabilities (9)
+        </button>
+        <button onclick="filterSkills('technical', this)" class="skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cyan-500 transition-all">
+          <i class="fa-solid fa-code text-cyan-600 mr-1.5"></i>Technical &amp; AI (4)
+        </button>
+        <button onclick="filterSkills('creative', this)" class="skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-amber-500 transition-all">
+          <i class="fa-solid fa-palette text-amber-600 mr-1.5"></i>Creative &amp; Media (2)
+        </button>
+        <button onclick="filterSkills('personal', this)" class="skill-tab px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 transition-all">
+          <i class="fa-solid fa-users text-emerald-600 mr-1.5"></i>Personal &amp; Leadership (3)
+        </button>
+      </div>
+
+      <!-- Skills Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- TECHNICAL SKILL 1 -->
+        <div data-category="technical" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-cyan-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 text-xs font-mono font-bold uppercase">Technical</span>
+              <span class="text-xs font-mono font-semibold text-slate-500">HTML &bull; CSS &bull; JS</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Website Development with AI Assistance</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              End-to-end creation of responsive, interactive web applications from initial concept to live deployment on GitHub Pages. Experienced in structuring semantic HTML, styling modern responsive interfaces with CSS, and writing interactive DOM logic in JavaScript while leveraging AI pair-programming to accelerate debugging and feature implementation.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Core Competencies:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Semantic HTML5 architecture &amp; accessible layouts</li>
+                <li>Responsive CSS styling &amp; mobile-first viewport adaptation</li>
+                <li>Interactive JavaScript event handling &amp; simulation logic</li>
+                <li>GitHub repository management &amp; GitHub Pages deployment</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Applied Proficiency</span>
+              <span class="font-bold text-cyan-700">Hands-On / Live Deployed</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-cyan-500 rounded-full" style="width: 85%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TECHNICAL SKILL 2 -->
+        <div data-category="technical" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-cyan-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 text-xs font-mono font-bold uppercase">Technical</span>
+              <span class="text-xs font-mono font-semibold text-slate-500">Rapid Prototyping</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">App Development Using AI</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Translating functional ideas into working software applications through structured AI-assisted workflows. Skilled in breaking down application architecture, directing iterative prompt-driven code generation, refining UI/UX ergonomics, and testing edge cases to deliver reliable user experiences.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Core Competencies:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>System &amp; feature specification before code generation</li>
+                <li>Iterative prompt-driven prototyping &amp; modular refinement</li>
+                <li>UI/UX layout polish &amp; interactive feedback loops</li>
+                <li>Cross-device testing &amp; rapid troubleshooting</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Applied Proficiency</span>
+              <span class="font-bold text-cyan-700">Active Builder</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-cyan-500 rounded-full" style="width: 82%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TECHNICAL SKILL 3 -->
+        <div data-category="technical" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-cyan-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 text-xs font-mono font-bold uppercase">Technical</span>
+              <span class="text-xs font-mono font-semibold text-slate-500">LLM &amp; Generative AI</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">AI Tools &amp; Prompt Engineering</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Crafting clear, context-rich, and constraint-driven prompts across code generation, visual asset creation, academic research, and content workflows. Experienced in guiding AI models through multi-step reasoning and iterative refinement to achieve accurate, tailored, and creative outputs.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Core Competencies:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Context framing, role assignment &amp; structured output prompts</li>
+                <li>Code debugging &amp; logic verification via AI assistants</li>
+                <li>Consistent visual style prompting for custom characters</li>
+                <li>Workflow automation for study &amp; creative production</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Applied Proficiency</span>
+              <span class="font-bold text-cyan-700">Advanced Practitioner</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-cyan-500 rounded-full" style="width: 88%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TECHNICAL SKILL 4 -->
+        <div data-category="technical" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-cyan-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-50 text-cyan-700 text-xs font-mono font-bold uppercase">Technical</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-mono font-semibold">In Progress</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Python Programming</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Actively building strong foundational fluency in Python syntax, control structures, functions, and core data structures. Focused on applying Python toward algorithmic problem-solving, engineering calculations, and everyday task automation.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Focus Areas:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Clean procedural logic, loops, functions &amp; modular scripts</li>
+                <li>Lists, dictionaries, tuples &amp; data manipulation</li>
+                <li>Mathematical &amp; circuit formula automation scripts</li>
+                <li>Foundational debugging &amp; problem decomposition</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Learning Trajectory</span>
+              <span class="font-bold text-amber-600">Actively Building</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-500 rounded-full" style="width: 55%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATIVE SKILL 1 -->
+        <div data-category="creative" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-mono font-bold uppercase">Creative</span>
+              <span class="text-xs font-mono font-semibold text-slate-500">Visual Design</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Graphic Design (Canva)</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Designing clean, visually balanced layouts, video thumbnails, social media graphics, and structured presentation decks in Canva. Emphasizes clear typography, contrast, visual hierarchy, and cohesive color palettes to communicate messages effortlessly.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Core Competencies:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>High-contrast typography &amp; clean visual hierarchy</li>
+                <li>Custom scene composition &amp; asset layering</li>
+                <li>Academic presentation slides &amp; digital posters</li>
+                <li>Consistent visual branding across content series</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Applied Proficiency</span>
+              <span class="font-bold text-amber-700">Strong / Production Ready</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-500 rounded-full" style="width: 85%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATIVE SKILL 2 -->
+        <div data-category="creative" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-amber-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-mono font-bold uppercase">Creative</span>
+              <span class="text-xs font-mono font-semibold text-slate-500">YouTube Shorts</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Short-Form Video Creation</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Producing engaging vertical history videos tailored for YouTube Shorts audiences. Combines concise educational scriptwriting, storyboarding, custom AI-generated stick-figure characters and historical backgrounds, and tight audio-visual pacing to maximize viewer retention.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Core Competencies:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Hook-focused short-form scriptwriting &amp; storytelling</li>
+                <li>Custom AI stick-figure character &amp; scene generation</li>
+                <li>Dynamic pacing, visual cuts &amp; audio synchronization</li>
+                <li>Educational simplification of historical topics</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Applied Proficiency</span>
+              <span class="font-bold text-amber-700">End-to-End Creator</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-500 rounded-full" style="width: 86%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSONAL SKILL 1 -->
+        <div data-category="personal" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-emerald-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-mono font-bold uppercase">Personal</span>
+              <span class="text-xs font-mono font-semibold text-slate-500">LGS JT Program</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Peer Tutoring &amp; Mentorship</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Experienced in supporting fellow students' academic success through the LGS JT Boys' Peer Tutoring Program. Skilled at breaking down challenging topics into step-by-step explanations, identifying knowledge gaps, and adapting explanations to match each student's learning pace.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Core Strengths:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Patient, step-by-step conceptual breakdown</li>
+                <li>Adaptive teaching tailored to individual peers</li>
+                <li>Encouraging confidence &amp; active problem-solving</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Track Record</span>
+              <span class="font-bold text-emerald-700">Proven Mentor</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full" style="width: 90%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSONAL SKILL 2 -->
+        <div data-category="personal" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-emerald-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-mono font-bold uppercase">Personal</span>
+              <span class="text-xs font-mono font-semibold text-slate-500">Clarity &amp; Teamwork</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Communication &amp; Collaboration</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Articulating technical and creative concepts clearly across written scripts, interactive interfaces, and collaborative academic environments. Able to bridge technical terminology with intuitive explanations for both peers and general audiences.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Core Strengths:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Structured written storytelling &amp; clear documentation</li>
+                <li>Active listening &amp; constructive peer feedback</li>
+                <li>Collaborative teamwork in academic settings</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Track Record</span>
+              <span class="font-bold text-emerald-700">Strong Communicator</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full" style="width: 88%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSONAL SKILL 3 -->
+        <div data-category="personal" class="skill-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-emerald-500/60 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-mono font-bold uppercase">Personal</span>
+              <span class="text-xs font-mono font-semibold text-slate-500">Growth Mindset</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Fast Learning &amp; Hard-Working Ethic</h3>
+            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Rapidly mastering unfamiliar tools, programming concepts, and engineering workflows through disciplined, hands-on experimentation. Driven by intrinsic curiosity to turn every newly acquired skill into a tangible project.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">Core Strengths:</div>
+              <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+                <li>Self-directed learning &amp; rapid skill acquisition</li>
+                <li>Consistent execution from idea to published output</li>
+                <li>Resilience when troubleshooting unfamiliar problems</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="text-slate-500">Track Record</span>
+              <span class="font-bold text-emerald-700">High Drive</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full" style="width: 94%;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. CURRENTLY LEARNING & ROADMAP SECTION (HEAVILY ELABORATED) -->
+    <section id="learning" class="scroll-mt-24 bg-charcoal text-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-xl relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 border-b border-slate-800 pb-5">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-widest text-amber-400">04 // Active Growth &amp; Upskilling</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">Currently Learning &amp; Roadmap</h2>
+          </div>
+          <p class="text-sm text-slate-400 mt-2 md:mt-0">Turning active study areas into real engineering &amp; software capabilities</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- Learning Pillar 1: Python Programming -->
+          <div class="bg-slate-900/90 border border-slate-800 hover:border-cyan-500/60 rounded-2xl p-6 flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl">
+                  <i class="fa-brands fa-python"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-xs font-mono">Track 01</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Python Programming</h3>
+              <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                Progressing systematically from foundational Python syntax and data structures toward practical engineering calculation scripts, data analysis utilities, and clean backend logic.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-slate-800 space-y-2.5">
+                <div class="text-xs font-mono uppercase tracking-wider text-cyan-400">Milestones &amp; Practical Goals:</div>
+                <ul class="text-xs text-slate-300 space-y-2">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                    <span>Core syntax, functions, loops, and built-in data structures</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-spinner text-amber-400 mt-0.5"></i>
+                    <span>Writing automated circuit &amp; math solvers for Electrical Engineering coursework</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-regular fa-circle text-slate-500 mt-0.5"></i>
+                    <span>Exploring numerical libraries and file/data automation workflows</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Pillar 2: AI Prompt Engineering -->
+          <div class="bg-slate-900/90 border border-slate-800 hover:border-amber-500/60 rounded-2xl p-6 flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 text-xs font-mono">Track 02</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">AI Prompt Engineering</h3>
+              <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                Mastering advanced prompting methodologies—including chain-of-thought reasoning, few-shot examples, structured system instructions, and multi-modal asset generation—to maximize AI reliability and precision.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-slate-800 space-y-2.5">
+                <div class="text-xs font-mono uppercase tracking-wider text-amber-400">Milestones &amp; Practical Goals:</div>
+                <ul class="text-xs text-slate-300 space-y-2">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                    <span>Structured prompt templates for web coding &amp; character art consistency</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-spinner text-amber-400 mt-0.5"></i>
+                    <span>Chain-of-thought &amp; few-shot prompting for complex technical problem solving</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-regular fa-circle text-slate-500 mt-0.5"></i>
+                    <span>Designing reusable AI prompt pipelines for study and content production</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Pillar 3: App Development Using AI -->
+          <div class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/60 rounded-2xl p-6 flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl">
+                  <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-xs font-mono">Track 03</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">App Development Using AI</h3>
+              <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                Scaling beyond single-page web simulators toward full-featured, multi-view interactive web and mobile applications with persistent state, polished UI architecture, and real-world utility.
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-slate-800 space-y-2.5">
+                <div class="text-xs font-mono uppercase tracking-wider text-emerald-400">Milestones &amp; Practical Goals:</div>
+                <ul class="text-xs text-slate-300 space-y-2">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+                    <span>Built &amp; deployed Current DC Circuit Studio on GitHub Pages</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-spinner text-amber-400 mt-0.5"></i>
+                    <span>Architecting multi-view interactive apps with richer state management</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-regular fa-circle text-slate-500 mt-0.5"></i>
+                    <span>Integrating Python logic and APIs into interactive frontend tools</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION & LEADERSHIP ACTIVITIES TIMELINE -->
+    <section id="education" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-600">05 // Academic Foundation &amp; Service</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-charcoal mt-1">Education &amp; Activities</h2>
+        </div>
+        <p class="text-sm text-slate-500 mt-2 md:mt-0">Academic trajectory in Lahore, Pakistan</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Education Timeline (7 Cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-graduation-cap text-cyan-600"></i> Academic Qualifications
+          </h3>
+
+          <div class="relative pl-7 border-l-2 border-slate-300 space-y-8">
+            <!-- UET Lahore -->
+            <div class="relative">
+              <span class="absolute -left-[35px] top-1 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-cyan-100"></span>
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-cyan-50 text-cyan-700">12/2026 &mdash; Present</span>
+                  <span class="text-xs font-semibold text-emerald-600">Currently in 1st Semester</span>
+                </div>
+                <h4 class="text-lg font-extrabold text-slate-900 mt-2">University of Engineering and Technology (UET) <span class="font-normal text-slate-500">| Lahore</span></h4>
+                <p class="text-sm font-semibold text-slate-700 mt-1">Bachelor of Science: Electrical Engineering</p>
+                <p class="text-sm text-slate-600 mt-2">
+                  Pursuing undergraduate studies in Electrical Engineering while actively translating foundational circuit concepts into interactive web simulations and AI-assisted projects.
+                </p>
+              </div>
+            </div>
+
+            <!-- LGS JT -->
+            <div class="relative">
+              <span class="absolute -left-[35px] top-1 w-4 h-4 rounded-full bg-charcoal ring-4 ring-slate-200"></span>
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">01/2026</span>
+                  <span class="text-xs text-slate-500">Johar Town, Lahore</span>
+                </div>
+                <h4 class="text-lg font-extrabold text-slate-900 mt-2">Lahore Grammar School, Johar Town (LGS JT)</h4>
+                <p class="text-sm font-semibold text-slate-700 mt-1">A Levels</p>
+                <p class="text-sm text-slate-600 mt-2">
+                  Completed advanced pre-university studies with strong analytical preparation in science and mathematics alongside active peer mentorship.
+                </p>
+              </div>
+            </div>
+
+            <!-- DPS -->
+            <div class="relative">
+              <span class="absolute -left-[35px] top-1 w-4 h-4 rounded-full bg-charcoal ring-4 ring-slate-200"></span>
+              <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">01/2024</span>
+                  <span class="text-xs text-slate-500">Lahore</span>
+                </div>
+                <h4 class="text-lg font-extrabold text-slate-900 mt-2">Divisional Public School &amp; Intermediate College <span class="font-normal text-slate-500">| Lahore</span></h4>
+                <p class="text-sm font-semibold text-slate-700 mt-1">O Levels</p>
+                <p class="text-sm text-slate-600 mt-2">
+                  Built a disciplined academic foundation across core sciences, mathematics, and communication.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership & Activities (5 Cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-handshake-angle text-amber-600"></i> Activities &amp; Peer Leadership
+          </h3>
+
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">Academic Mentorship</span>
+              <h4 class="text-xl font-extrabold text-slate-900 mt-1">Peer Tutoring Program &mdash; LGS JT</h4>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Actively served as a peer tutor through the <strong class="text-slate-900">LGS JT Boys' Peer Tutoring Program</strong>, dedicated to supporting fellow students' learning and academic confidence.
+            </p>
+
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-800">Impact &amp; Takeaways:</div>
+              <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4">
+                <li>Guided classmates through difficult coursework by simplifying abstract concepts into clear, logical steps.</li>
+                <li>Strengthened subject mastery through active teaching and collaborative problem-solving.</li>
+                <li>Developed empathy, patience, and adaptable communication skills across diverse learning styles.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER / DIRECT CONTACT SECTION -->
+  <footer id="contact" class="bg-charcoal text-white border-t border-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pb-10 border-b border-slate-800">
+        <div class="md:col-span-7 space-y-3">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-400">Let's Collaborate</span>
+          <h2 class="text-2xl sm:text-3xl font-black">Get in Touch with Muhammad Hassan</h2>
+          <p class="text-slate-400 text-sm sm:text-base max-w-xl">
+            Open to engineering collaborations, web &amp; AI project discussions, study groups at UET Lahore, and creative digital initiatives.
+          </p>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col sm:flex-row md:flex-col gap-3">
+          <a href="mailto:firewolf09317@gmail.com" class="w-full px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-charcoal font-bold text-sm text-center transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-envelope"></i>
+            <span>firewolf09317@gmail.com</span>
+          </a>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="https://wa.me/923192224198" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+              <span>Message / WhatsApp</span>
+            </a>
+            <a href="https://www.linkedin.com/in/muhammad-hassan-840763433" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-2">
+              <i class="fa-brands fa-linkedin text-cyan-400"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div>&copy; 2026 Muhammad Hassan &bull; Lahore, Pakistan</div>
+        <div class="flex items-center gap-4">
+          <a href="https://codename-147.github.io/EC-project-semester-1/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">Current DC Circuit Studio</a>
+          <span>&bull;</span>
+          <a href="#top" class="hover:text-white transition-colors">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Copy to Clipboard Helper (iframe-safe fallback)
+    function copyText(text, message) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(message);
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+    }
+
+    // Toast Notification Trigger
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2600);
+    }
+
+    // Toggle Expandable Project Details
+    function toggleDetails(elementId, btn) {
+      const panel = document.getElementById(elementId);
+      const icon = btn.querySelector('i');
+      const isHidden = panel.classList.contains('hidden');
+
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        panel.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    // Interactive Skill Category Filtering
+    function filterSkills(category, activeBtn) {
+      // Update active button styling
+      document.querySelectorAll('.skill-tab').forEach(tab => {
+        tab.classList.remove('bg-charcoal', 'text-white', 'shadow-sm');
+        tab.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      });
+      activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      activeBtn.classList.add('bg-charcoal', 'text-white', 'shadow-sm');
+
+      // Show/Hide matching skill cards
+      const cards = document.querySelectorAll('.skill-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
