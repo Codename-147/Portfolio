@@ -6,7 +6,8 @@ A fast, modular personal portfolio website built with vanilla **HTML5**, **CSS3*
 
 ## Live Links & Contact
 
-- **Featured Project — Current DC Circuit Studio:** [Launch Live Web](https://codename-147.github.io/EC-project-semester-1/)
+- **Portfolio -**[Launch Live Web](https://mhk-hassan.github.io/Portfolio/)
+- **Featured Project — Current DC Circuit Studio:** [Launch Live Web](https://mhk-hassan.github.io/EC-project-semester-1/)
 - **LinkedIn:** [Muhammad Hassan](https://www.linkedin.com/in/muhammad-hassan-840763433)
 - **Email:** [firewolf09317@gmail.com](mailto:firewolf09317@gmail.com)
 - **WhatsApp:** [Message on WhatsApp](https://wa.me/923192224198)
